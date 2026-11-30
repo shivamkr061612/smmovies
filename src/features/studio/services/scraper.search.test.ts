@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { SITE_BASE_URL, SITE_MIRRORS } from "../config/site";
 import { filterMoviesForAdvancedSearch } from "./scraper";
 import type { Movie } from "../types";
 
@@ -50,5 +51,12 @@ describe("filterMoviesForAdvancedSearch", () => {
 
   it("matches anime titles", () => {
     assert.deepEqual(filterMoviesForAdvancedSearch(movies, { quality: "", language: "", year: "", format: "Anime" }).map((movie) => movie.id), ["anime"]);
+  });
+});
+
+describe("movie source configuration", () => {
+  it("uses the current movie source as the primary domain and first mirror", () => {
+    assert.equal(SITE_BASE_URL, "https://new5.moviesdrive.cyou");
+    assert.equal(SITE_MIRRORS[0], "https://new5.moviesdrive.cyou");
   });
 });
