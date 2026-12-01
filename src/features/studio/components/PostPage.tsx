@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowLeft, Share2, Calendar, Download, ArrowRight, Sparkles, X, Cloud, HardDrive, Link as LinkIcon, Loader2, Tv } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ArrowLeft, Share2, Calendar, Download, ArrowRight, Sparkles, X, Cloud, HardDrive, Link as LinkIcon, Loader2, Tv, Image as ImageIcon, Eye } from "lucide-react";
 
 const EP_REGEX = /(S\d{1,2}\s*E\d{1,3}|Season\s*\d{1,2}\s*Episode\s*\d{1,3}|Episode\s*\d{1,3}|EP\s*\d{1,3}|E\d{1,3})/i;
 function extractEpisode(label: string): string | null {
@@ -36,8 +37,30 @@ export default function PostPage({
   const [post, setPost] = useState<PostContent | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedScreenshot, setSelectedScreenshot] = useState<{ src: string; index: number } | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const [popup, setPopup] = useState<{ label: string; loading: boolean; links: string[]; error: string | null } | null>(null);
+
+  useEffect(() => {
+    if (!popup && !selectedScreenshot) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (selectedScreenshot) {
+        setSelectedScreenshot(null);
+        return;
+      }
+      if (popup && !popup.loading) setPopup(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [popup, selectedScreenshot]);
 
   useEffect(() => {
     let cancelled = false;
@@ -195,13 +218,16 @@ export default function PostPage({
 
   const displayTitle = post?.title || fallbackTitle || "Loading...";
   const displayImage = post?.imageUrl || fallbackImage || "";
+  const episodeLabel = post?.downloadLinks
+    ?.map((link) => extractEpisode(link.label))
+    .find((episode) => episode !== null) ?? null;
 
   return (
     <>
-    <article className="post-content site-glass overflow-hidden rounded-3xl shadow-2xl">
+    <article className="post-content site-glass mx-auto w-full max-w-6xl overflow-hidden rounded-3xl border border-rose-100/10 bg-gradient-to-br from-wine-900/45 via-wine-950/85 to-wine-950 shadow-2xl">
       {/* Top logos */}
       {POST_LOGOS_TOP && POST_LOGOS_TOP.length > 0 && (
-        <div className="p-4 flex items-center justify-center gap-4">
+        <div className="flex items-center justify-center gap-4 border-b border-border bg-wine-950/30 p-4">
           {POST_LOGOS_TOP.map((u) => (
             <img key={u} src={u} alt="logo" className="h-8 object-contain" />
           ))}
@@ -209,10 +235,10 @@ export default function PostPage({
       )}
 
       {/* Back / Share - glass bar */}
-      <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.025] px-3 py-2.5 backdrop-blur-xl sm:px-5">
+      <div className="site-glass flex items-center gap-2 border-b border-border px-3 py-2.5 sm:px-5">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-foreground backdrop-blur-xl transition-all hover:bg-white/15 active:scale-95"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-wine-950/65 px-3 py-1.5 text-sm font-medium text-foreground backdrop-blur-xl transition-all hover:border-rose-400/40 hover:bg-rose-700/20 active:scale-95"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} />
           Back
@@ -228,7 +254,7 @@ export default function PostPage({
               /* noop */
             }
           }}
-          className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-medium text-foreground backdrop-blur-xl transition-all hover:bg-white/15 active:scale-95"
+          className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-border bg-wine-950/65 px-3 py-1.5 text-sm font-medium text-foreground backdrop-blur-xl transition-all hover:border-rose-400/40 hover:bg-rose-700/20 active:scale-95"
         >
           <Share2 className="h-4 w-4" strokeWidth={2.2} />
           Share
@@ -236,59 +262,79 @@ export default function PostPage({
       </div>
 
       {/* Header */}
-      <header className="post-header px-4 py-5 sm:px-8 sm:py-8">
-        <h1 className="post-title text-2xl font-extrabold leading-tight text-white sm:text-3xl md:text-4xl">
-          {displayTitle}
-        </h1>
-
-        <div className="post-meta mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-400">
-          {post?.date && (
-            <span className="post-date inline-flex items-center gap-1.5">
-              <Calendar className="h-4 w-4" strokeWidth={2} />
-              {post.date}
-            </span>
-          )}
-
-          {post && post.categories.length > 0 && (
-            <div className="post-categories flex flex-wrap items-center gap-2">
-              {post.categories.map((c) => (
-                <button
-                  key={c.slug}
-                  onClick={() => onSelectCategory(c.slug)}
-                  className="category-tag inline-flex items-center rounded-full border border-red-400/30 bg-red-500/10 px-3 py-1 text-xs font-medium text-red-200 backdrop-blur-xl transition-all hover:bg-red-500/20 hover:text-white"
-                >
-                  {c.name}
-                </button>
-              ))}
+      <header className="post-header border-b border-border bg-gradient-to-br from-wine-900/55 via-wine-950/85 to-wine-950 px-4 py-6 sm:px-7 sm:py-8">
+        <div className="grid grid-cols-[104px_minmax(0,1fr)] items-end gap-4 min-[480px]:grid-cols-[140px_minmax(0,1fr)] sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-8">
+          {displayImage && (
+            <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-rose-100/15 bg-wine-950 shadow-xl shadow-black/30">
+              <img
+                src={displayImage}
+                alt={`${displayTitle} poster`}
+                loading="eager"
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full border border-rose-100/15 bg-wine-950/85 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-foreground backdrop-blur-md">
+                <ImageIcon className="h-3 w-3 text-rose-400" /> Cover
+              </span>
             </div>
           )}
+          <div className="min-w-0 pb-1">
+            <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-rose-400/30 bg-rose-700/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-rose-100 sm:mb-3 sm:text-xs">
+              {episodeLabel ? <Tv className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
+              {episodeLabel ? `Series · ${episodeLabel}` : "Movie details"}
+            </span>
+            <h1 className="post-title break-words text-xl font-black leading-tight text-foreground sm:text-3xl md:text-4xl">
+              {displayTitle}
+            </h1>
+
+            <div className="post-meta mt-3 flex flex-wrap items-center gap-2.5 text-sm text-muted-foreground sm:mt-4 sm:gap-3">
+              {post?.date && (
+                <span className="post-date inline-flex items-center gap-1.5 rounded-full border border-border bg-wine-950/55 px-3 py-1.5 text-xs sm:text-sm">
+                  <Calendar className="h-4 w-4 text-rose-400" strokeWidth={2} />
+                  {post.date}
+                </span>
+              )}
+
+              {post && post.categories.length > 0 && (
+                <div className="post-categories flex flex-wrap items-center gap-2">
+                  {post.categories.map((c) => (
+                    <button
+                      key={c.slug}
+                      onClick={() => onSelectCategory(c.slug)}
+                      className="category-tag inline-flex items-center rounded-full border border-rose-400/30 bg-rose-700/15 px-3 py-1.5 text-xs font-medium text-rose-100 transition-all hover:border-rose-400/60 hover:bg-rose-700/30"
+                    >
+                      {c.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </header>
 
-      <div className="mx-4 border-t border-white/10 sm:mx-8" />
-
       {/* Body */}
-      <main className="page-body px-4 py-6 sm:px-8 sm:py-8">
+      <main className="page-body px-4 py-5 sm:px-8 sm:py-8">
+        <div className="mx-auto max-w-5xl">
         {/* Top banner */}
         <Banner320x50 className="mb-5" />
 
         {loading && (
-          <div className="space-y-4">
-            <div className="h-4 w-full animate-pulse rounded bg-slate-800" />
-            <div className="h-4 w-5/6 animate-pulse rounded bg-slate-800" />
-            <div className="h-4 w-3/4 animate-pulse rounded bg-slate-800" />
-            <div className="mx-auto mt-6 aspect-[2/3] w-full max-w-xs animate-pulse rounded-xl bg-slate-800" />
+      <div className="space-y-4">
+            <div className="h-4 w-full animate-pulse rounded bg-wine-800/70" />
+            <div className="h-4 w-5/6 animate-pulse rounded bg-wine-800/70" />
+            <div className="h-4 w-3/4 animate-pulse rounded bg-wine-800/70" />
+            <div className="mx-auto mt-6 aspect-[2/3] w-full max-w-xs animate-pulse rounded-xl bg-wine-900" />
           </div>
         )}
 
         {error && !loading && (
-          <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-5 text-center">
-            <p className="text-sm text-red-300">{error}</p>
+          <div className="rounded-2xl border border-destructive/30 bg-destructive/10 p-5 text-center text-destructive">
+            <p className="text-sm">{error}</p>
             {displayImage && (
               <img
                 src={displayImage}
                 alt={displayTitle}
-                className="mx-auto mt-4 max-w-xs rounded-xl"
+              className="mx-auto mt-4 max-w-xs rounded-xl border border-border"
               />
             )}
           </div>
@@ -298,30 +344,51 @@ export default function PostPage({
           <div ref={bodyRef}>
             {/* Rendered content */}
             <div
-              className="prose-body text-base leading-loose text-slate-300 [&_a]:text-red-400 [&_a:hover]:text-red-300 [&_strong]:text-white [&_b]:text-white [&_h1]:text-white [&_h2]:text-white [&_h3]:text-white [&_h4]:text-white [&_h5]:text-white [&_p]:my-4 [&_p]:text-center [&_img]:mx-auto [&_img]:my-6 [&_img]:rounded-xl [&_img]:shadow-2xl [&_img]:max-w-full [&_img]:h-auto"
+              className="prose-body text-base leading-relaxed text-foreground/85 [&_a]:font-semibold [&_a]:text-rose-400 [&_a:hover]:text-rose-100 [&_strong]:text-foreground [&_b]:text-foreground [&_h1]:text-foreground [&_h2]:text-foreground [&_h3]:text-foreground [&_h4]:text-foreground [&_h5]:text-foreground [&_p]:my-4 [&_p]:text-center [&_img]:mx-auto [&_img]:my-6 [&_img]:rounded-xl [&_img]:shadow-2xl [&_img]:max-w-full [&_img]:h-auto"
               dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
             />
 
             {/* Screenshots gallery (always shown if available) */}
             {post.screenshots && post.screenshots.length > 0 && (
-              <div className="mt-6 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-200">
-                  <Sparkles className="h-4 w-4 text-red-400" strokeWidth={2.4} />
-                  Screenshots
-                </h3>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <section className="mt-9 border-t border-border pt-6 sm:mt-12 sm:pt-8" aria-labelledby="screenshots-title">
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="site-glass inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-400/30 text-rose-400">
+                    <ImageIcon className="h-5 w-5" strokeWidth={2.2} />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 id="screenshots-title" className="text-base font-bold text-foreground sm:text-lg">Screenshots</h3>
+                    <p className="text-xs text-muted-foreground">Preview frames from this release</p>
+                  </div>
+                  <span className="ml-auto rounded-full border border-border bg-wine-950/60 px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">
+                    {post.screenshots.length}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {post.screenshots.map((src, i) => (
-                    <img
-                      key={i}
-                      src={src}
-                      alt={`Screenshot ${i + 1}`}
-                      loading="lazy"
-                      className="h-auto w-full rounded-xl border border-white/10 object-cover shadow-lg"
-                      onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
-                    />
+                    <button
+                      key={`${src}-${i}`}
+                      type="button"
+                      onClick={() => setSelectedScreenshot({ src, index: i })}
+                      aria-label={`View screenshot ${i + 1}`}
+                      className="group relative min-w-0 overflow-hidden rounded-xl border border-rose-100/10 bg-wine-950/70 text-left shadow-lg transition-all hover:-translate-y-0.5 hover:border-rose-400/45 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+                    >
+                      <span className="flex aspect-video items-center justify-center overflow-hidden bg-wine-950">
+                        <img
+                          src={src}
+                          alt={`Screenshot ${i + 1} of ${displayTitle}`}
+                          loading="lazy"
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                          onError={(event) => ((event.currentTarget as HTMLImageElement).style.display = "none")}
+                        />
+                      </span>
+                      <span className="flex items-center justify-between gap-2 border-t border-border px-3 py-2 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+                        <span>Screenshot {i + 1}</span>
+                        <Eye className="h-3.5 w-3.5 text-rose-400" />
+                      </span>
+                    </button>
                   ))}
                 </div>
-              </div>
+              </section>
             )}
 
             {/* Native banner between body and quick downloads */}
@@ -329,14 +396,14 @@ export default function PostPage({
 
             {/* All categories (from listing) */}
             {categories && categories.length > 0 && (
-              <div className="mt-8 rounded-2xl border border-white/5 bg-[#0a0a0a]/40 p-4">
-                <h4 className="mb-3 text-sm font-bold text-slate-300">All Categories</h4>
+              <div className="mt-8 border-t border-border pt-5">
+                <h4 className="mb-3 text-sm font-bold text-muted-foreground">All Categories</h4>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((c) => (
                     <button
                       key={c.slug}
                       onClick={() => onSelectCategory(c.slug)}
-                      className="inline-flex items-center rounded-md bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:bg-red-600 hover:text-white"
+                      className="inline-flex items-center rounded-lg border border-border bg-wine-950/60 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-rose-400/50 hover:bg-rose-700/25"
                     >
                       {c.name}
                     </button>

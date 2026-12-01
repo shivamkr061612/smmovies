@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, Download, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Flame, Play } from "lucide-react";
 import type { Movie } from "../types";
 
 interface HeroSliderProps {
@@ -27,7 +27,7 @@ export default function HeroSlider({ movies, onOpenMovie }: HeroSliderProps) {
   return (
     <div className="relative">
       {/* Banner: proper cinematic aspect on desktop, taller poster-like on mobile */}
-      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-wine-900 shadow-2xl ring-1 ring-white/10 sm:aspect-[16/9] lg:aspect-[21/9]">
+      <div className="relative aspect-square overflow-hidden rounded-3xl bg-wine-900 shadow-2xl ring-1 ring-rose-100/10 sm:aspect-[16/10] lg:aspect-[2/1]">
         {slides.map((m, i) => (
           <div
             key={m.id}
@@ -47,7 +47,11 @@ export default function HeroSlider({ movies, onOpenMovie }: HeroSliderProps) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-transparent sm:from-black/80" />
 
-            <div className="relative flex h-full flex-col justify-end p-4 sm:justify-center sm:p-8 md:p-10 max-w-2xl">
+            <div className="relative flex h-full max-w-3xl flex-col justify-end p-4 sm:justify-center sm:p-8 md:p-10">
+              <span className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-rose-400/35 bg-wine-950/75 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-rose-100 shadow-lg backdrop-blur-xl sm:mb-3 sm:text-xs">
+                <Flame className="h-3.5 w-3.5 text-rose-400" strokeWidth={2.5} />
+                Trending now
+              </span>
               <h3 className="line-clamp-2 max-w-2xl text-lg font-extrabold leading-tight text-white drop-shadow-2xl sm:text-2xl md:text-3xl">
                 {m.title}
               </h3>
@@ -58,7 +62,7 @@ export default function HeroSlider({ movies, onOpenMovie }: HeroSliderProps) {
               )}
               <button
                 onClick={() => onOpenMovie(m)}
-                className="mt-4 inline-flex w-fit items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-2xl transition-all hover:bg-white/20 hover:border-white/30 active:scale-95 sm:mt-6 sm:px-6 sm:py-3 sm:text-base"
+                className="mt-4 inline-flex w-fit items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-700/85 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/30 backdrop-blur-2xl transition-all hover:border-rose-400/70 hover:bg-rose-700 active:scale-95 sm:mt-6 sm:px-6 sm:py-3 sm:text-base"
               >
                 <Play className="h-4 w-4 fill-current sm:h-5 sm:w-5" />
                 Watch Now
@@ -71,20 +75,20 @@ export default function HeroSlider({ movies, onOpenMovie }: HeroSliderProps) {
         <button
           onClick={prev}
           aria-label="Previous"
-          className="absolute left-2 top-3 z-10 rounded-full border border-white/15 bg-white/10 p-2 text-white shadow-lg backdrop-blur-xl transition-all hover:bg-white/20 active:scale-90 sm:left-3 sm:top-1/2 sm:-translate-y-1/2 sm:p-2.5"
+          className="absolute left-2 top-3 z-10 rounded-full border border-rose-100/20 bg-wine-950/75 p-2 text-foreground shadow-lg backdrop-blur-xl transition-all hover:border-rose-400/50 hover:bg-rose-700/60 active:scale-90 sm:left-3 sm:top-1/2 sm:-translate-y-1/2 sm:p-2.5"
         >
           <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
         </button>
         <button
           onClick={next}
           aria-label="Next"
-          className="absolute right-2 top-3 z-10 rounded-full border border-white/15 bg-white/10 p-2 text-white shadow-lg backdrop-blur-xl transition-all hover:bg-white/20 active:scale-90 sm:right-3 sm:top-1/2 sm:-translate-y-1/2 sm:p-2.5"
+          className="absolute right-2 top-3 z-10 rounded-full border border-rose-100/20 bg-wine-950/75 p-2 text-foreground shadow-lg backdrop-blur-xl transition-all hover:border-rose-400/50 hover:bg-rose-700/60 active:scale-90 sm:right-3 sm:top-1/2 sm:-translate-y-1/2 sm:p-2.5"
         >
           <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
         </button>
 
         {/* Glass dots */}
-        <div className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3 py-1.5 backdrop-blur-xl sm:bottom-4">
+        <div className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-rose-100/20 bg-wine-950/65 px-3 py-1.5 backdrop-blur-xl sm:bottom-4">
           {slides.map((_, i) => (
             <button
               key={i}

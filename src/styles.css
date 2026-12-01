@@ -69,12 +69,12 @@
 
 :root {
   --radius: 0.625rem;
-  --wine-950: oklch(0.1931 0.0236 354.79);
-  --wine-900: oklch(0.2842 0.0629 359.22);
-  --wine-800: oklch(0.3942 0.0999 3.85);
-  --rose-700: oklch(0.5363 0.1201 7.37);
-  --rose-400: oklch(0.7114 0.0876 9.38);
-  --rose-100: oklch(0.9146 0.0223 7.21);
+  --wine-950: oklch(0.12 0.012 20);
+  --wine-900: oklch(0.18 0.045 22);
+  --wine-800: oklch(0.31 0.14 25);
+  --rose-700: oklch(0.54 0.21 28);
+  --rose-400: oklch(0.73 0.2 27);
+  --rose-100: oklch(0.96 0.008 20);
   --background: var(--wine-950);
   --foreground: var(--rose-100);
   --card: var(--wine-900);
@@ -86,62 +86,62 @@
   --secondary: color-mix(in oklab, var(--wine-800) 55%, var(--wine-950));
   --secondary-foreground: var(--rose-100);
   --muted: color-mix(in oklab, var(--wine-900) 72%, var(--wine-950));
-  --muted-foreground: oklch(0.78 0.035 8);
+  --muted-foreground: oklch(0.75 0.015 25);
   --accent: color-mix(in oklab, var(--rose-700) 36%, var(--wine-900));
   --accent-foreground: var(--rose-100);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0.02 5 / 12%);
-  --input: oklch(1 0.02 5 / 16%);
+  --border: color-mix(in oklab, var(--rose-400) 17%, transparent);
+  --input: color-mix(in oklab, var(--rose-400) 22%, transparent);
   --ring: var(--rose-400);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: var(--wine-950);
+  --sidebar-foreground: var(--rose-100);
+  --sidebar-primary: var(--rose-700);
+  --sidebar-primary-foreground: var(--rose-100);
+  --sidebar-accent: var(--wine-900);
+  --sidebar-accent-foreground: var(--rose-100);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--rose-400);
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --background: var(--wine-950);
+  --foreground: var(--rose-100);
+  --card: var(--wine-900);
+  --card-foreground: var(--rose-100);
+  --popover: var(--wine-900);
+  --popover-foreground: var(--rose-100);
+  --primary: var(--rose-700);
+  --primary-foreground: var(--rose-100);
+  --secondary: color-mix(in oklab, var(--wine-800) 55%, var(--wine-950));
+  --secondary-foreground: var(--rose-100);
+  --muted: color-mix(in oklab, var(--wine-900) 72%, var(--wine-950));
+  --muted-foreground: oklch(0.75 0.015 25);
+  --accent: color-mix(in oklab, var(--rose-700) 36%, var(--wine-900));
+  --accent-foreground: var(--rose-100);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--rose-100);
+  --border: color-mix(in oklab, var(--rose-400) 17%, transparent);
+  --input: color-mix(in oklab, var(--rose-400) 22%, transparent);
+  --ring: var(--rose-400);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --sidebar: var(--wine-950);
+  --sidebar-foreground: var(--rose-100);
+  --sidebar-primary: var(--rose-700);
+  --sidebar-primary-foreground: var(--rose-100);
+  --sidebar-accent: var(--wine-900);
+  --sidebar-accent-foreground: var(--rose-100);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--rose-400);
 }
 
 @layer base {
@@ -290,13 +290,13 @@ body::-webkit-scrollbar-thumb:hover {
 
 /* Mobile menu backdrop and panel custom styling */
 .mobile-backdrop {
-  background: rgba(0, 0, 0, 0.6);
+  background: color-mix(in oklab, var(--wine-950) 72%, transparent);
   backdrop-filter: blur(10px) saturate(140%);
 }
 .mobile-menu-panel {
-  background: linear-gradient(180deg, rgba(10,10,10,0.92), rgba(0,0,0,0.92));
+  background: linear-gradient(180deg, color-mix(in oklab, var(--wine-900) 94%, transparent), color-mix(in oklab, var(--wine-950) 96%, transparent));
   backdrop-filter: blur(14px) saturate(140%);
-  border-right: 1px solid rgba(255,255,255,0.08);
+  border-right: 1px solid color-mix(in oklab, var(--rose-100) 10%, transparent);
 }
 
 /* Styles for side-nav HTML structure provided */
@@ -315,12 +315,12 @@ body::-webkit-scrollbar-thumb:hover {
   gap: 8px;
   padding: 10px 12px;
   border-radius: 10px;
-  color: #e6eef8;
+  color: var(--foreground);
   text-decoration: none;
   font-weight: 600;
 }
 .side-nav-link:hover {
-  background: rgba(255,255,255,0.03);
+  background: color-mix(in oklab, var(--rose-100) 4%, transparent);
 }
 .side-submenu {
   list-style: none;
@@ -337,7 +337,7 @@ body::-webkit-scrollbar-thumb:hover {
   display: block;
   padding: 6px 10px;
   border-radius: 8px;
-  color: rgba(240,246,255,0.9);
+  color: color-mix(in oklab, var(--foreground) 90%, transparent);
   text-decoration: none;
   font-size: 0.92rem;
 }
@@ -353,7 +353,7 @@ body::-webkit-scrollbar-thumb:hover {
 
 /* small tweak for close button contrast */
 .mobile-menu-panel .rounded-lg.p-1\.5 {
-  background: rgba(255,255,255,0.03);
+  background: color-mix(in oklab, var(--rose-100) 4%, transparent);
 }
 
 /* Mobile header slider styles */
@@ -361,7 +361,7 @@ body::-webkit-scrollbar-thumb:hover {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.12));
+  background: linear-gradient(180deg, color-mix(in oklab, var(--wine-950) 0%, transparent), color-mix(in oklab, var(--wine-950) 20%, transparent));
 }
 .mobile-header-slider .mhs-track {
   display: flex;
@@ -404,8 +404,8 @@ body::-webkit-scrollbar-thumb:hover {
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(0,0,0,0.45);
-  color: white;
+  background: color-mix(in oklab, var(--wine-950) 78%, transparent);
+  color: var(--foreground);
   padding: 6px 10px;
   border-radius: 999px;
   font-weight: 700;
@@ -431,13 +431,13 @@ body::-webkit-scrollbar-thumb:hover {
   padding: 10px 0 12px 0;
 }
 .mobile-header-slider .mhs-dot {
-  background: rgba(255,255,255,0.06);
-  color: white;
+  background: color-mix(in oklab, var(--rose-100) 7%, transparent);
+  color: var(--foreground);
   border: none;
   padding: 6px 10px;
   border-radius: 999px;
   font-weight: 700;
 }
 .mobile-header-slider .mhs-dot.active {
-  background: rgba(220, 38, 38, 0.95);
+  background: var(--rose-700);
 }
