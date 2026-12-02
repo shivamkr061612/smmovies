@@ -11,4 +11,4 @@
 - [x] Improve mobile layouts and expand the movie search/filter experience.
 - [x] Finish the audience-growth review with analytics, SEO findings, and a ranked first-step recommendation.
 - [ ] Deploy the updated cPanel package to `smmmovies.online` — blocked because the host serves `proxy.php` as text instead of executing PHP.
-- [ ] Restore the red-black palette, increase the trending hero banner height, and polish movie details, screenshots, and the download pop-up.
+- [x] Restore the red-black palette, increase the trending hero banner height, and polish movie details, screenshots, and the download pop-up.

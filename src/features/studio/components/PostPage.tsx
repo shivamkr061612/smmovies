@@ -428,71 +428,112 @@ export default function PostPage({
             </div>
           </div>
         )}
+        </div>
       </main>
 
     </article>
 
-      {/* Download links popup - centered modal */}
-      {popup && (
+      {selectedScreenshot && typeof document !== "undefined" ? createPortal(
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-3 sm:p-5"
+          className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
+          aria-label={`Screenshot ${selectedScreenshot.index + 1} of ${displayTitle}`}
+          onClick={() => setSelectedScreenshot(null)}
+        >
+          <div className="absolute inset-0 bg-wine-950/95 backdrop-blur-xl" />
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative flex max-h-[calc(100dvh-1.5rem)] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-rose-400/30 bg-wine-950/95 shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
+          >
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-wine-950/85 px-4 py-3 sm:px-6">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-rose-400">Screenshot preview</p>
+                <h2 className="mt-0.5 text-sm font-semibold text-foreground">Screenshot {selectedScreenshot.index + 1}</h2>
+              </div>
+              <button
+                type="button"
+                aria-label="Close screenshot"
+                onClick={() => setSelectedScreenshot(null)}
+                className="rounded-full border border-border bg-wine-900 p-2 text-muted-foreground transition-colors hover:border-rose-400/50 hover:text-foreground"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-wine-950/70 p-2 sm:p-4">
+              <img
+                src={selectedScreenshot.src}
+                alt={`Screenshot ${selectedScreenshot.index + 1} of ${displayTitle}`}
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>,
+        document.body,
+      ) : null}
+
+      {/* Download links popup - centered modal */}
+      {popup && typeof document !== "undefined" ? createPortal(
+        <div
+          className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-5"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="download-dialog-title"
           onClick={() => !popup.loading && setPopup(null)}
         >
-          <div className="absolute inset-0 bg-wine-950/80 backdrop-blur-md" />
+          <div className="absolute inset-0 bg-wine-950/85 backdrop-blur-lg" />
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="site-glass relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-md flex-col overflow-hidden rounded-3xl border-rose-200/20 bg-gradient-to-br from-wine-900/95 via-wine-950/95 to-wine-900/95 shadow-2xl sm:max-h-[calc(100dvh-2.5rem)]"
+            onClick={(event) => event.stopPropagation()}
+            className="site-glass relative flex max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-rose-400/30 bg-gradient-to-br from-wine-900/95 via-wine-950/98 to-wine-950 shadow-2xl sm:max-h-[calc(100dvh-2.5rem)]"
           >
-            <div className="flex flex-shrink-0 items-start justify-between gap-3 border-b border-white/10 bg-white/[0.04] px-5 py-4">
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-border bg-wine-950/75 px-4 py-4 sm:px-6">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-200/80">
-                  Direct Download
+                <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-400 sm:text-[11px]">
+                  <Download className="h-3.5 w-3.5" /> Direct download
                 </p>
-                <h4 className="mt-0.5 line-clamp-2 text-sm font-bold text-foreground">
+                <h2 id="download-dialog-title" className="mt-1 line-clamp-2 text-base font-bold leading-snug text-foreground sm:text-lg">
                   {popup.label}
-                </h4>
+                </h2>
                 {(() => {
                   const ep = extractEpisode(popup.label);
                   return ep ? (
-                    <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-rose-300/30 bg-rose-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-100">
-                      <Tv className="h-3 w-3" strokeWidth={2.5} />
-                      {ep}
+                    <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-rose-400/35 bg-rose-700/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-rose-100">
+                      <Tv className="h-3 w-3" strokeWidth={2.5} /> Episode {ep}
                     </span>
                   ) : null;
                 })()}
               </div>
               <button
+                type="button"
                 onClick={() => !popup.loading && setPopup(null)}
                 disabled={popup.loading}
-                className="shrink-0 rounded-full border border-white/15 bg-white/5 p-1.5 text-muted-foreground transition-colors hover:bg-white/15 hover:text-foreground disabled:opacity-50"
-                aria-label="Close"
+                className="shrink-0 rounded-full border border-border bg-wine-900/80 p-2 text-muted-foreground transition-colors hover:border-rose-400/50 hover:bg-rose-700/20 hover:text-foreground disabled:opacity-50"
+                aria-label="Close download choices"
               >
                 <X className="h-4 w-4" strokeWidth={2.5} />
               </button>
             </div>
 
-            <div className="min-h-0 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5 sm:py-5">
+            <div className="min-h-0 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
               {popup.loading && (
-                <div className="flex flex-col items-center justify-center gap-3 py-8">
-                  <Loader2 className="h-8 w-8 animate-spin text-red-400" strokeWidth={2.2} />
-                  <p className="text-sm text-slate-300">Generating direct links…</p>
-                  <p className="text-xs text-slate-500">Please wait a moment</p>
+                <div className="flex flex-col items-center justify-center gap-3 py-10">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-rose-400/30 bg-rose-700/15">
+                    <Loader2 className="h-7 w-7 animate-spin text-rose-400" strokeWidth={2.2} />
+                  </span>
+                  <p className="text-sm font-semibold text-foreground">Preparing your download</p>
+                  <p className="text-xs text-muted-foreground">Please wait a moment</p>
                 </div>
               )}
 
               {!popup.loading && popup.error && (
-                <div className="rounded-xl border border-red-400/30 bg-red-500/10 p-4 text-center text-sm text-red-200">
+                <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-center text-sm text-destructive">
                   {popup.error}
                 </div>
               )}
 
               {!popup.loading && !popup.error && popup.links.length > 0 && (
                 <>
-                  <p className="mb-3 text-xs text-slate-400">
-                    Choose your preferred server:
-                  </p>
+                  <p className="mb-3 text-xs text-muted-foreground">Choose a server</p>
                   <div className="space-y-2.5">
                     {popup.links.map((u, idx) => {
                       const { name, Icon } = serverLabel(u);
@@ -503,30 +544,30 @@ export default function PostPage({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => openSmartlink(u)}
-                        className="group flex items-center justify-between gap-3 rounded-2xl border border-rose-200/20 bg-gradient-to-r from-rose-700/25 to-wine-800/30 px-3 py-3 text-sm font-semibold text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:border-rose-300/50 hover:from-rose-700/40 hover:to-wine-800/45 hover:shadow-lg active:scale-[0.98] sm:px-4"
+                          className="group flex items-center justify-between gap-3 rounded-xl border border-rose-400/25 bg-gradient-to-r from-rose-700/20 to-wine-900/55 px-3 py-3.5 text-sm font-semibold text-foreground transition-all hover:-translate-y-0.5 hover:border-rose-400/55 hover:from-rose-700/35 hover:to-wine-800/70 hover:shadow-lg active:scale-[0.99] sm:px-4"
                         >
-                          <span className="flex items-center gap-3">
-                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-rose-300/30 bg-rose-500/20 text-rose-100">
+                          <span className="flex min-w-0 items-center gap-3">
+                            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-400/30 bg-rose-700/20 text-rose-100">
                               <Icon className="h-4 w-4" strokeWidth={2.4} />
                             </span>
-                            <span className="flex flex-col">
-                              <span>{name}</span>
-                              <span className="text-[10px] font-normal text-slate-400 inline-flex items-center gap-1">
+                            <span className="flex min-w-0 flex-col">
+                              <span className="truncate">{name}</span>
+                              <span className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground">
                                 {(() => {
                                   const ep = extractEpisode(popup.label);
                                   return ep ? (
                                     <>
                                       <Tv className="h-2.5 w-2.5" strokeWidth={2.5} />
-                                      <span className="font-bold text-rose-200">{ep}</span>
+                                      <span className="font-bold text-rose-400">{ep}</span>
                                       <span>·</span>
                                     </>
                                   ) : null;
                                 })()}
-                                <span>Fast Download</span>
+                                <span>Fast download</span>
                               </span>
                             </span>
                           </span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-rose-200 transition-transform group-hover:translate-x-1" strokeWidth={2.4} />
+                          <ArrowRight className="h-4 w-4 shrink-0 text-rose-400 transition-transform group-hover:translate-x-1" strokeWidth={2.4} />
                         </a>
                       );
                     })}
@@ -535,8 +576,9 @@ export default function PostPage({
               )}
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+        document.body,
+      ) : null}
     </>
   );
 }
