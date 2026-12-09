@@ -29,12 +29,13 @@ const readConfig = (key: string, altKey?: string) => {
 
 // Base URL of the source site used by the scraper (no trailing slash)
 export const SITE_BASE_URL =
-  readConfig("scraperUrl") || readConfig("SITE_BASE_URL") || "https://new5.moviesdrive.cyou";
+  readConfig("scraperUrl") || readConfig("SITE_BASE_URL") || "https://new6.moviesdrive.cyou";
 
 // Fallback mirrors tried automatically when the primary domain is down.
 export const SITE_MIRRORS: string[] =
   readConfig("scraperMirrors") ||
   readConfig("SITE_MIRRORS") || [
+    "https://new6.moviesdrive.cyou",
     "https://new5.moviesdrive.cyou",
     "https://new4.moviesdrive.cyou",
     "https://new1.moviesdrive.cyou",

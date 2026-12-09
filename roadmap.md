@@ -12,3 +12,4 @@
 - [x] Finish the audience-growth review with analytics, SEO findings, and a ranked first-step recommendation.
 - [ ] Deploy the updated cPanel package to `smmmovies.online` — blocked because the host serves `proxy.php` as text instead of executing PHP.
 - [x] Restore the red-black palette, increase the trending hero banner height, and polish movie details, screenshots, and the download pop-up.
+- [ ] Switch movie source to `https://new6.moviesdrive.cyou/` and verify current listing/detail loading.

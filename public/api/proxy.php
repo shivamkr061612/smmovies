@@ -7,6 +7,7 @@ function allowed_host(string $host): bool {
     $host = strtolower(rtrim($host, '.'));
     return in_array($host, [
         'mdrive.lol',
+        'new6.moviesdrive.cyou',
         'new5.moviesdrive.cyou',
         'new4.moviesdrive.cyou',
         'new1.moviesdrive.cyou',

@@ -56,7 +56,7 @@ describe("filterMoviesForAdvancedSearch", () => {
 
 describe("movie source configuration", () => {
   it("uses the current movie source as the primary domain and first mirror", () => {
-    assert.equal(SITE_BASE_URL, "https://new5.moviesdrive.cyou");
-    assert.equal(SITE_MIRRORS[0], "https://new5.moviesdrive.cyou");
+    assert.equal(SITE_BASE_URL, "https://new6.moviesdrive.cyou");
+    assert.equal(SITE_MIRRORS[0], "https://new6.moviesdrive.cyou");
   });
 });
